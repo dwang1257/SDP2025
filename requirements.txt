@@ -1,0 +1,25 @@
+# Road Monitoring Pipeline Requirements
+
+# Core dependencies
+opencv-python>=4.8.0
+numpy>=1.24.0
+PyYAML>=6.0
+
+# Image hashing for perceptual similarity
+imagehash>=4.3.1
+Pillow>=10.0.0
+
+# Optional: CNN features (comment out if not needed to save space on Pi)
+# tensorflow>=2.13.0  # Or tensorflow-lite for Raspberry Pi
+# Note: For Raspberry Pi, use: pip install tensorflow-aarch64
+
+# Optional: For Raspberry Pi Camera Module 3
+# picamera2>=0.3.12
+# Note: Install on Raspberry Pi with: sudo apt install -y python3-picamera2
+
+# Scientific computing (already required by numpy, but explicitly listed)
+scikit-learn>=1.3.0  # For cosine similarity utilities (optional, we use numpy instead)
+
+# Development/Testing (optional)
+# pytest>=7.4.0
+# pytest-cov>=4.1.0

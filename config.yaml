@@ -1,0 +1,67 @@
+# Road Monitoring Pipeline Configuration
+
+# Camera Settings
+cameras:
+  back_camera:
+    name: "back_camera"
+    source: "test_videos/back_camera.mp4"  # Use video file for testing, will be replaced with Pi camera index
+    detection_classes: ["Bicycle", "Bus", "Car", "Motorbike", "Person", "Sign", "Truck"]
+    enabled: true
+
+  front_camera:
+    name: "front_camera"
+    source: "test_videos/front_camera.mp4"  # Use video file for testing
+    detection_classes: ["Bumps", "Potholes", "Cracks"]
+    enabled: true
+
+# Frame Processing Settings
+frame_processing:
+  extraction_fps: 5  # Extract frames at 5 FPS
+  camera_resolution:
+    width: 640
+    height: 480
+
+# Embedding Settings
+embedding:
+  method: "perceptual_hash"  # Options: "perceptual_hash" or "cnn_features"
+  hash_size: 16  # For perceptual hash (16x16 = 256 bit hash)
+  cnn_model: "mobilenet"  # If using CNN features: "mobilenet" or "resnet"
+  cnn_layer: "avg_pool"  # Layer to extract features from
+
+# Similarity Detection Settings
+similarity:
+  threshold: 0.85  # Skip inference if similarity > this value (0.0 to 1.0)
+  sliding_window_size: 5  # Number of recent frames to track
+  persistence_frames: 3  # Consecutive similar frames needed to confirm detection
+  distance_metric: "cosine"  # Options: "cosine", "euclidean", "hamming"
+
+# Frame Selection Logic
+frame_selection:
+  # Only classify frames when:
+  # 1. Similarity drops below threshold (scene changed)
+  # 2. Similar frames persist for N consecutive frames (confirmed detection)
+  confirm_on_persistence: true
+  classify_on_scene_change: true
+
+# Output Settings
+output:
+  save_selected_frames: true
+  output_directory: "selected_frames"
+  save_metadata: true
+  metadata_format: "json"  # Options: "json" or "csv"
+  include_embeddings: false  # Save embeddings in metadata (can be large)
+
+# Performance Settings
+performance:
+  use_multiprocessing: true  # Use separate processes for each camera
+  max_queue_size: 30  # Maximum frames in processing queue per camera
+  num_workers: 2  # Number of worker threads per camera
+
+# Raspberry Pi Specific Settings
+raspberry_pi:
+  use_picamera2: false  # Set to true when running on Pi
+  picamera_config:
+    buffer_count: 4
+    queue: true
+    controls:
+      FrameRate: 30
